@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anita Mjeshtri</title>
+<meta name="description" content="Anita Mjeshtri, MSc Computer Science student at ETH Zürich. Software engineer working on backend, data and AI systems.">
+<meta property="og:title" content="Anita Mjeshtri">
+<meta property="og:description" content="MSc Computer Science at ETH Zürich. Software engineer working on backend, data and AI systems.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://amjeshtri.github.io/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%238F63F2'/%3E%3Ctext x='16' y='21' font-family='Arial,sans-serif' font-size='13' font-weight='700' fill='white' text-anchor='middle'%3EAM%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+<style>
+  :root {
+    --bg: #1C1C1C;
+    --line: #2E2E2E;
+    --bright: #EDEDED;
+    --text: #C8C8C8;
+    --muted: #8E8E8E;
+    --faint: #666666;
+  }
+
+  * { box-sizing: border-box; }
+
+  html { background: var(--bg); color: var(--text); }
+
+  body {
+    margin: 0;
+    font-family: "IBM Plex Sans", ui-sans-serif, -apple-system, BlinkMacSystemFont, system-ui, "Segoe UI", Roboto, sans-serif;
+    font-size: 15px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a {
+    color: var(--bright);
+    text-decoration: underline;
+    text-decoration-color: #555;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+  }
+  a:hover { text-decoration-color: var(--bright); }
+  :focus-visible { outline: 2px solid #8F63F2; outline-offset: 3px; border-radius: 2px; }
+
+  .page {
+    max-width: 620px;
+    margin: 0 auto;
+    padding: 56px 24px 72px;
+  }
+
+  /* Header band: a faint dot grid, like graph paper, fading into the page */
+  .band {
+    position: relative;
+    border-bottom: 1px solid var(--line);
+    background: #1F1F21;
+    overflow: hidden;
+  }
+  .band::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(circle, rgba(255, 255, 255, 0.10) 1px, transparent 1.4px);
+    background-size: 22px 22px;
+    background-position: 11px 11px;
+    -webkit-mask-image: linear-gradient(to bottom, #000 30%, transparent 100%);
+            mask-image: linear-gradient(to bottom, #000 30%, transparent 100%);
+    pointer-events: none;
+  }
+  .band-inner {
+    position: relative;
+    max-width: 620px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 84px 0 56px;
+  }
+
+  h1 {
+    margin: 0 0 6px;
+    color: var(--bright);
+    font-size: 28px;
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+  }
+  .tagline { margin: 0; color: var(--muted); }
+
+  .icons {
+    display: flex;
+    gap: 18px;
+    margin: 16px 0 0;
+    padding: 0;
+    list-style: none;
+    font-size: 17px;
+  }
+  .icons a { color: var(--muted); text-decoration: none; }
+  .icons a:hover { color: var(--bright); }
+
+  /* The one loud element: a small network of agents you can spin */
+  .scene {
+    flex: none;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(143, 99, 242, 0.16) 0%, rgba(143, 99, 242, 0) 65%);
+    width: 170px;
+    height: 170px;
+    cursor: grab;
+    touch-action: none;
+  }
+  .scene:active { cursor: grabbing; }
+  .scene canvas { display: block; width: 100%; height: 100%; }
+
+  /* Sections: quiet labels, content does the talking */
+  section { margin-bottom: 56px; }
+
+  h2 {
+    margin: 0 0 20px;
+    color: var(--muted);
+    font-size: 15px;
+    font-weight: 400;
+  }
+
+  p { margin: 0 0 16px; }
+
+  .item { margin-bottom: 24px; }
+  .item:last-child { margin-bottom: 0; }
+  .item h3 {
+    margin: 0;
+    color: var(--bright);
+    font-size: 15px;
+    font-weight: 500;
+  }
+  .item p { margin: 2px 0 0; color: var(--muted); }
+
+  .tags { margin-top: 8px; display: flex; flex-wrap: wrap; gap: 6px; }
+  .tag {
+    padding: 0 8px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    color: var(--muted);
+    font-size: 12.5px;
+    line-height: 1.75;
+  }
+
+  /* Experience and education: role on the left, years on the right */
+  .rows { margin: 0; padding: 0; list-style: none; }
+  .rows li {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 10px 0;
+    border-top: 1px solid var(--line);
+  }
+  .rows li:last-child { border-bottom: 1px solid var(--line); }
+  .role { color: var(--bright); }
+  .where { color: var(--muted); }
+  .note { display: block; color: var(--muted); }
+  .years { flex: none; color: var(--faint); font-variant-numeric: tabular-nums; }
+
+  .small { margin-top: 14px; color: var(--muted); }
+  .small a { color: var(--text); }
+
+  /* Small confirmation when the email address is copied */
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: 28px;
+    transform: translate(-50%, 8px);
+    padding: 8px 14px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: #262626;
+    color: var(--bright);
+    font-size: 14px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 160ms ease, transform 160ms ease;
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+  @media (prefers-reduced-motion: reduce) { .toast { transition: none; } }
+
+  @media (max-width: 560px) {
+    .page { padding-top: 40px; }
+    header { flex-direction: column-reverse; align-items: flex-start; padding: 32px 0 40px; }
+    h1 { font-size: 24px; }
+    .scene { width: 120px; height: 120px; margin-left: -12px; }
+  }
+</style>
+</head>
+<body>
+<div class="band">
+  <div class="band-inner">
+  <header>
+      <div>
+        <h1>Anita Mjeshtri</h1>
+        <p class="tagline">MSc Computer Science at ETH Zürich<br>Software engineer: backend, data and AI</p>
+        <ul class="icons">
+          <li><a href="cv.pdf" aria-label="CV (PDF)" title="CV"><i class="fa-solid fa-file-lines" aria-hidden="true"></i></a></li>
+          <li><a href="https://linkedin.com/in/amjeshtri" aria-label="LinkedIn" title="LinkedIn"><i class="fa-brands fa-linkedin" aria-hidden="true"></i></a></li>
+          <li><a href="https://github.com/amjeshtri" aria-label="GitHub" title="GitHub"><i class="fa-brands fa-github" aria-hidden="true"></i></a></li>
+          <li><a href="mailto:anita.mjeshtri@gmail.com" aria-label="Email anita.mjeshtri@gmail.com" title="anita.mjeshtri@gmail.com"><i class="fa-solid fa-envelope" aria-hidden="true"></i></a></li>
+        </ul>
+      </div>
+      <div class="scene" role="img" aria-label="Interactive 3D network of agent nodes around a central registry. Drag to rotate.">
+        <canvas></canvas>
+      </div>
+    </header>
+  </div>
+</div>
+<div class="page">
+
+
+  <main>
+    <section aria-label="About">
+      <p>For the past two years I've worked as a data and AI engineer, mostly on backend and data systems: streaming pipelines, lakehouse storage and cloud infrastructure. Later I built AI systems too, from a network of agents to a voice agent.</p>
+      <p>Now I'm doing an MSc at ETH Zürich, and at ETH Robotics Club I'm working on Hephaestus, the operating system for our humanoid robots. It's new for me and I'm enjoying it.</p>
+      <p>I'm interested in software, data and ML engineering roles. If you're building something and think I could help, <a href="mailto:anita.mjeshtri@gmail.com">send me an email</a>.</p>
+    </section>
+
+    <section aria-labelledby="projects">
+      <h2 id="projects">Projects</h2>
+
+      <div class="item">
+        <h3>Streaming lakehouse</h3>
+        <p>Kafka into an Iceberg lakehouse on S3. Cut analytical query latency by 42% and environment setup from 2.5 hours to 15 minutes.</p>
+        <div class="tags"><span class="tag">Kafka</span><span class="tag">Spark</span><span class="tag">Iceberg</span><span class="tag">AWS</span><span class="tag">Terraform</span><span class="tag">Java</span></div>
+      </div>
+
+      <div class="item">
+        <h3>Agent network for Project NANDA</h3>
+        <p>15+ AI agents that register, discover and talk to each other over the A2A protocol, on Kubernetes. For MIT Media Lab's Project NANDA, <a href="https://projectnandaitaly.org/italy-chapter">Italy chapter</a>.</p>
+        <div class="tags"><span class="tag">A2A protocol</span><span class="tag">Google Kubernetes Engine</span></div>
+      </div>
+
+      <div class="item">
+        <h3>Floor plan understanding</h3>
+        <p>Finds every room in a floor plan and extracts its coordinates. 99% full-room detection on 500 floor plans.</p>
+        <div class="tags"><span class="tag">Detectron2</span><span class="tag">Mask R-CNN</span></div>
+      </div>
+
+      <div class="item">
+        <h3>Real-time voice agent</h3>
+        <p>A voice and text agent prototype for a telecommunications client, grounded with RAG on Vertex AI.</p>
+        <div class="tags"><span class="tag">Vertex AI</span><span class="tag">RAG</span><span class="tag">Speech-to-Text</span><span class="tag">Text-to-Speech</span></div>
+      </div>
+
+      <div class="item">
+        <h3>Hephaestus</h3>
+        <p>NixOS-based operating system for ETH Robotics Club's humanoid robots. New releases boot on trial and roll back by themselves if health checks fail, and no update can switch on the motors. Running on our Jetson test machine; the V1 humanoid is next.</p>
+        <div class="tags"><span class="tag">NixOS</span><span class="tag">NVIDIA Jetson</span><span class="tag">Python</span><span class="tag">gRPC</span><span class="tag">systemd</span></div>
+      </div>
+
+      <div class="item">
+        <h3>GoAL</h3>
+        <p>Public transport app for Tirana. Silver medal, ICT Awards 2024.</p>
+      </div>
+    </section>
+
+    <section aria-labelledby="education">
+      <h2 id="education">Education</h2>
+      <ul class="rows">
+        <li><span><span class="role">MSc Computer Science</span> <span class="where">ETH Zürich</span><span class="note">Data Management Systems and Machine Intelligence. Courses include Algorithms Lab (C++), Data Management Systems and Big Data.</span></span><span class="years">2026–2028</span></li>
+        <li><span><span class="role">BSc Software Engineering</span> <span class="where">EPOKA University</span><span class="note">First in class, 4.00/4.00 GPA</span></span><span class="years">2021–2024</span></li>
+      </ul>
+      <p class="small"><a href="https://www.credly.com/badges/d402f0f4-fa3f-481a-8312-09bbf5068eec/public_url">Google Cloud Professional ML Engineer</a>, <a href="https://www.credly.com/badges/7c1719df-7c0c-43c6-8491-2bb6e79366c5/public_url">Google Cloud Professional Data Engineer</a>, <a href="https://www.credly.com/badges/430d3f5e-4c94-4d4c-84f7-089f06433d67/public_url">AWS Solutions Architect Associate</a>.</p>
+    </section>
+  </main>
+
+</div>
+
+<div class="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  // 3D network: 15 agents on a sphere around a central registry. Drag to rotate.
+  var scene = document.querySelector(".scene");
+  var canvas = scene.querySelector("canvas");
+  var ctx = canvas.getContext("2d");
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  var nodes = [];
+  var N = 15;
+  var golden = Math.PI * (3 - Math.sqrt(5));
+  for (var i = 0; i < N; i++) {
+    var y = 1 - (i / (N - 1)) * 2;
+    var r = Math.sqrt(1 - y * y);
+    var t = golden * i;
+    nodes.push([Math.cos(t) * r, y, Math.sin(t) * r]);
+  }
+  var edges = [];
+  nodes.forEach(function (a, i) {
+    var d = nodes.map(function (b, j) {
+      return { j: j, d: (a[0]-b[0])*(a[0]-b[0]) + (a[1]-b[1])*(a[1]-b[1]) + (a[2]-b[2])*(a[2]-b[2]) };
+    }).filter(function (o) { return o.j !== i; }).sort(function (p, q) { return p.d - q.d; });
+    [d[0].j, d[1].j].forEach(function (j) {
+      if (!edges.some(function (e) { return (e[0] === i && e[1] === j) || (e[0] === j && e[1] === i); })) edges.push([i, j]);
+    });
+  });
+
+  var rotX = -0.35, rotY = 0.6, velY = reduce ? 0 : 0.004, velX = 0;
+  var dragging = false, lastX = 0, lastY = 0, pulse = 0;
+
+  function resize() {
+    var dpr = window.devicePixelRatio || 1;
+    canvas.width = Math.max(1, scene.clientWidth * dpr);
+    canvas.height = Math.max(1, scene.clientHeight * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  function project(p) {
+    var cy = Math.cos(rotY), sy = Math.sin(rotY), cx = Math.cos(rotX), sx = Math.sin(rotX);
+    var x = p[0] * cy - p[2] * sy;
+    var z = p[0] * sy + p[2] * cy;
+    var y = p[1] * cx - z * sx;
+    z = p[1] * sx + z * cx;
+    var w = scene.clientWidth, h = scene.clientHeight;
+    var scale = Math.min(w, h) * 0.38;
+    var f = 2.6 / (2.6 + z);
+    return { x: w / 2 + x * scale * f, y: h / 2 + y * scale * f, z: z, f: f };
+  }
+
+  function draw() {
+    var w = scene.clientWidth, h = scene.clientHeight;
+    if (!w) return;
+    ctx.clearRect(0, 0, w, h);
+    var pts = nodes.map(project);
+    var hub = { x: w / 2, y: h / 2 };
+    pts.forEach(function (p) {
+      ctx.strokeStyle = "rgba(166,138,249," + (0.05 + 0.1 * (1 - (p.z + 1) / 2)) + ")";
+      ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(hub.x, hub.y); ctx.lineTo(p.x, p.y); ctx.stroke();
+    });
+    edges.forEach(function (e) {
+      var a = pts[e[0]], b = pts[e[1]];
+      var depth = 1 - ((a.z + b.z) / 2 + 1) / 2;
+      ctx.strokeStyle = "rgba(195,176,252," + (0.12 + 0.4 * depth) + ")";
+      ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+    });
+    var pr = 5 + (reduce ? 0 : Math.sin(pulse) * 0.8);
+    ctx.fillStyle = "rgba(143,99,242,0.25)";
+    ctx.beginPath(); ctx.arc(hub.x, hub.y, pr + 5, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#8F63F2";
+    ctx.beginPath(); ctx.arc(hub.x, hub.y, pr, 0, Math.PI * 2); ctx.fill();
+    pts.slice().sort(function (a, b) { return b.z - a.z; }).forEach(function (p) {
+      var depth = 1 - (p.z + 1) / 2;
+      ctx.fillStyle = "rgba(225,225,225," + (0.3 + 0.7 * depth) + ")";
+      ctx.beginPath(); ctx.arc(p.x, p.y, 1.8 + 2.2 * p.f * depth, 0, Math.PI * 2); ctx.fill();
+    });
+  }
+
+  function tick() {
+    if (!dragging) {
+      rotY += velY; rotX += velX;
+      velX *= 0.95;
+      velY += (0.004 - velY) * 0.02;
+    }
+    rotX = Math.max(-1.2, Math.min(1.2, rotX));
+    pulse += 0.04;
+    draw();
+    requestAnimationFrame(tick);
+  }
+
+  scene.addEventListener("pointerdown", function (e) {
+    dragging = true; lastX = e.clientX; lastY = e.clientY;
+    scene.setPointerCapture(e.pointerId);
+  });
+  scene.addEventListener("pointermove", function (e) {
+    if (!dragging) return;
+    var dx = e.clientX - lastX, dy = e.clientY - lastY;
+    lastX = e.clientX; lastY = e.clientY;
+    rotY += dx * 0.01; rotX += dy * 0.01;
+    rotX = Math.max(-1.2, Math.min(1.2, rotX));
+    velY = dx * 0.01; velX = dy * 0.01;
+    if (reduce) draw();
+  });
+  function release() { dragging = false; if (reduce) { velX = 0; velY = 0; } }
+  scene.addEventListener("pointerup", release);
+  scene.addEventListener("pointercancel", release);
+  window.addEventListener("resize", function () { resize(); draw(); });
+
+  resize();
+  draw();
+  if (!reduce) requestAnimationFrame(tick);
+
+  // Email links: many computers have no default mail app, so a mailto link does nothing.
+  // Also copy the address and say so; the mail app still opens where there is one.
+  var toast = document.querySelector(".toast");
+  var toastTimer;
+  function showToast(text) {
+    toast.textContent = text;
+    toast.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toast.classList.remove("show"); }, 2600);
+  }
+  document.querySelectorAll('a[href^="mailto:"]').forEach(function (link) {
+    link.addEventListener("click", function () {
+      var address = link.getAttribute("href").replace("mailto:", "");
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(address).then(function () {
+          showToast("Email copied: " + address);
+        }, function () {
+          showToast(address);
+        });
+      } else {
+        showToast(address);
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>
